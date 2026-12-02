@@ -50,20 +50,29 @@
 
   /* ---------------- Message building ---------------- */
 
+  function cartTotalAmount() {
+    return Object.keys(cart).reduce(function (sum, k) { return sum + (cart[k].price || 0) * cart[k].qty; }, 0);
+  }
+
   function buildOrderMessage() {
     var keys = Object.keys(cart);
     if (keys.length === 0) return DEFAULT_ORDER_MESSAGE;
 
+    var units = 0;
     var lines = keys.map(function (key, i) {
       var item = cart[key];
+      units += item.qty;
       var variant = item.variantLabel ? " (" + item.variantLabel + ")" : "";
-      return (i + 1) + ". " + item.name + variant + " x" + item.qty;
+      return (i + 1) + ". " + item.name + variant + "\n" +
+        "   \u20B9" + item.price + " x " + item.qty + " = \u20B9" + (item.price * item.qty);
     });
 
     return (
       "Hello Havyaka Swaada, I want to place an order:\n\n" +
       lines.join("\n") +
-      "\n\nPlease confirm availability, price, and delivery/pickup details."
+      "\n\nTotal items: " + units +
+      "\nTotal Amount: \u20B9" + cartTotalAmount() + " (excluding delivery)" +
+      "\n\nDelivery: \u20B950 within 3 km, \u20B975 above 3 km and within 5 km."
     );
   }
 
@@ -83,7 +92,7 @@
       return;
     }
 
-    wrap.innerHTML = keys.map(function (key) {
+    var itemsHtml = keys.map(function (key) {
       var item = cart[key];
       var variant = item.variantLabel ? item.variantLabel + " · " : "";
       return (
@@ -96,6 +105,8 @@
         '</div>'
       );
     }).join("");
+    wrap.innerHTML = itemsHtml +
+      '<div class="order-bar__total"><span>Total (excl. delivery)</span><strong>&#8377;' + cartTotalAmount() + '</strong></div>';
   }
 
   function refreshOrderLinks() {
@@ -182,7 +193,7 @@
     } else if (product && variant) {
       cart[key] = {
         name: product.name,
-        variantLabel: product.prices.length > 1 ? variant.label : "",
+        variantLabel: variant.label,
         price: variant.price,
         qty: qty
       };
@@ -215,11 +226,11 @@
       var extraBadge = p.highlight ? '<span class="extra-badge">' + p.highlight + "</span>" : "";
       var saveBadge = "";
       if (p.save) {
-        saveBadge = '<span class="save-badge">Save &#8377;' + p.save + "</span>";
+        saveBadge = '<span class="save-badge">Save &#8377;' + Number(p.save).toLocaleString("en-IN") + "</span>";
       } else if (savings[i]) {
         saveBadge = '<span class="save-badge">Save &#8377;' + savings[i].amount + " &middot; " + savings[i].percent + "%</span>";
       }
-      var perGram = p.perGram ? '<span class="pergram-badge">&#8377;' + p.perGram + "/g</span>" : "";
+      var perGram = p.perGram ? '<span class="pergram-badge">&#8377;' + p.perGram + "/" + (product.perUnit || "g") + "</span>" : "";
       var key = cartKey(slug, i);
       var control = product.soldOut
         ? '<span class="soldout-tag">Out of stock</span>'
@@ -386,6 +397,32 @@
     });
   }
 
+  function wireAddThaali() {
+    var btn = document.getElementById("addThaali");
+    if (!btn) return;
+    var valEl = document.getElementById("heroQtyValue");
+    var minus = document.getElementById("heroQtyMinus");
+    var plus = document.getElementById("heroQtyPlus");
+    var n = 1;
+    function show() {
+      valEl.textContent = String(n);
+      minus.disabled = n <= 1;
+      plus.disabled = n >= MAX_QTY;
+    }
+    minus.addEventListener("click", function () { if (n > 1) { n--; show(); } });
+    plus.addEventListener("click", function () { if (n < MAX_QTY) { n++; show(); } });
+    btn.addEventListener("click", function () {
+      var key = cartKey("havyaka-thaali", 0);
+      var cur = cart[key] ? cart[key].qty : 0;
+      setQty(key, cur + n);
+      var q = cart[key] ? cart[key].qty : 0;
+      btn.textContent = "Added \u2713 (" + q + " in order)";
+      n = 1; show();
+      setTimeout(function () { btn.textContent = "Add Thaali to Order"; }, 2200);
+    });
+    show();
+  }
+
   function wireOrderButtons() {
     refreshOrderLinks();
   }
@@ -480,6 +517,7 @@
     wireProductInteractions();
     wireOrderBar();
     wireOrderButtons();
+    wireAddThaali();
     wireNavToggle();
     wireHeaderScroll();
     wireScrollSpy();

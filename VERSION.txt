@@ -1,8 +1,57 @@
 Havyaka Swaada Website
-Version: 1.3.7
-Released: 2026-08-08
+Version: 1.5.19
+Released: 2026-12-02
 
 Changelog:
+- 1.5.19 (2026-12-02): WhatsApp order message lists price x qty per item, total items, Total Amount (excl. delivery) and delivery rates; cart panel shows the total.
+- 1.5.18 (2026-12-02): New square photos for Curd Rice, Kotte Kadubu, Sapadabakshya and Spicy Mango Rice.
+- 1.5.17 (2026-12-02): Product photos are now 1:1 so the whole image is visible.
+- 1.5.16 (2026-12-02): Own photos for the four Oggarane Rice cards.
+- 1.5.15 (2026-12-02): Thaali image now has a transparent background; label reads Mango Oggarane Rice; the four Oggarane Rice cards use photos cropped from the Thaali rice.
+- 1.5.14 (2026-12-02): Hero redesigned to the owner sketch: title, Kannada line, Thaali photo, price, item quantity, Add Thaali / See Full Menu. Removed repeated Thaali text (poster title, chips, cut-off box) from the hero.
+- 1.5.13 (2026-12-02): New Havyaka Thaali poster in the hero (Neer Gojju removed, price 210). Thaali card and Meals heading use crops of it.
+- 1.5.12 (2026-12-01): Photos + ingredients for Moringa Soup and Tulasi Health Drink (from display cards).
+- 1.5.11 (2026-12-01): Menu update: Moringa Soup (200ml, Rs.100) added to Meals; Tulasi Health Drink
+  (110ml, Rs.50) added to Drinks. All other items/prices re-checked against the sheet.
+- 1.5.10 (2026-12-01): New Thaali photo (all 5 items on the plate) from the flyer, used in the hero,
+  the Thaali menu card and the Meals heading; the Sapaadabhakshya inset is no longer needed.
+- 1.5.9 (2026-11-30): Fixed missing Ready-to-Eat Meals category image in the menu heading.
+- 1.5.8 (2026-11-30): Havyaka Thaali price corrected to Rs.210.
+- 1.5.7 (2026-11-30): Thaali lists Uppinakaayi 15g (305g total, Rs.200); Sapaadabhakshya shown on the
+  Thaali photos; 'Our Product Categories' section removed (the sticky category bar remains).
+- 1.5.6 (2026-11-30): Refund policy 'Perishable products' now says meals and drinks must be
+  consumed immediately, as they contain no preservatives (replaces the gojju/pickles/mixes wording).
+- 1.5.5 (2026-11-30): Sapadabakshya photo + ingredients; Spicy Mango photo refreshed. Location
+  (Behind Sri Sri Academy, J P Nagar VIII Phase), delivery charges (Rs.50 within 3 km,
+  Rs.75 within 5 km) and FSSAI 21226010005953 added to the site, FAQ and policy pages.
+- 1.5.4 (2026-11-30): Added a pointer to havyakatastes.com for pickles, Mandan Gojju and
+  Puliyogare Gojju (band below the menu, footer link, FAQ).
+- 1.5.3 (2026-11-30): Gojju, Pickles and Puliyogare Gojju packs moved out to the Havyaka
+  Tastes site. Swaada now has Ready-to-Eat Meals + Traditional Drinks only; signature
+  and storage sections, related images, SEO text and FAQ updated.
+- 1.5.2 (2026-11-30): Pre-order home page. Hero is now the Havyaka Thaali (photo, contents,
+  Rs.200, cut-off times, 'Add Thaali to Order' button); the menu follows directly
+  below, with Ready-to-Eat Meals first, then Drinks and the packaged products.
+  Nav 'Products' renamed 'Menu'.
+- 1.5.1 (2026-11-30): New "Ready-to-Eat Meals" category from the menu: Spicy Mango,
+  Havyaka Curd, Mango/Nellikai/Karibevu/Veelyedeley Oggarane rice (Half and Full
+  plate only — Quarter plate not sold), Kotte Kadubu, Havyaka Thaali (Rs.200)
+  and Sapadabakshya. Stats updated to 20 products / 5 categories.
+  Meal photos (cropped from the display cards) and ingredients added.
+  Meal pre-order cut-offs added (category note + FAQ): breakfast before 10 PM
+  previous day, lunch before 11 AM, dinner before 5 PM same day.
+- 1.5.0 (2026-11-10): Full menu applied. Uppinakaayi pickles now 100g/250g/
+  500g/1000g; puliyogare gojju now 50g/100g/240g/500g/1000g (240g = 200g +
+  40g FREE); drinks renamed Appe Mango Shots (Mavinakaayi Neer Gojju) and
+  Mango Pulp Refresher Drink, with per-ml rates; per-gram rates and savings
+  for every size as per the menu sheet.
+- 1.4.1 (2026-11-10): Combos moved into their own categories (drinks, gojju,
+  pickles, puliyogare) as "Combo" cards; separate Combo Packs section removed.
+- 1.4.0 (2026-11-10): New "Combo Packs" category: All Three Drinks, Mandan
+  Gojju + Mango GuLa (out of stock while GuLa is), Uppinakaayi combo and
+  Puliyogare combo, each with multiple sizes, savings and per-gram/ml rates.
+  Category count now 5; combo FAQ added; WhatsApp message now includes the
+  size for every item.
 - 1.3.7 (2026-11-06): Drinks category card: Neer Gojju bottle centred and larger.
 - 1.3.6 (2026-11-06): Drinks category card now shows the three bottles.
 - 1.3.5 (2026-11-06): Bottle photos added for the three drinks.
