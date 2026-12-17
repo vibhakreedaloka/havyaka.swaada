@@ -1330,3 +1330,7 @@ h2{font-size:0.95em;} h3{font-size:0.95em;}
 @media (prefers-reduced-motion: reduce) {
   .js .hero-copy > *, .js .hero-stage { animation: none; }
 }
+
+/* v1.8.0 price list banner */
+.pricelist { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); background: #fbf5e9; }
+.pricelist img { display: block; width: 100%; min-width: 820px; height: auto; }

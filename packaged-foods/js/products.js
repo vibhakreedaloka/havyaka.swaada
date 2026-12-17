@@ -1,6 +1,6 @@
 /* ==========================================================================
    Havyaka Swaada Packaged Foods — Product Catalogue Data
-   v1.3.2
+   v1.8.0
    Edit product details here; cards are rendered automatically by main.js
 
    PHOTOS
@@ -28,69 +28,6 @@
 const WHATSAPP_NUMBER = "918105408339";
 
 const PRODUCT_CATEGORIES = [
-  {
-    id: "drinks",
-    label: "Traditional Drinks",
-    icon: "images/icon-drinks.svg",
-    photo: "images/cat-drinks.jpg",
-    blurb: "Handcrafted mango and tamarind drinks, best served chilled.",
-    note: "Each bottle is 165ml. Serve chilled or at room temperature.",
-    products: [
-      {
-        name: "Appe Mango Shots",
-        kannada: "ಮಾವಿನಕಾಯಿ ನೀರ್ ಗೊಜ್ಜು",
-        tagline: "Mavinakaayi Neer Gojju",
-        description: "A refreshing traditional Appe mango drink with a sharp, tangy, spicy flavour.",
-        supportingLine: "Made from Mandan Gojju",
-        pills: ["Appe mango", "Tangy & spicy"],
-        perUnit: "ml",
-        image: "images/products/mavinakaayi-neer-gojju.webp",
-        prices: [
-          { label: "165ml", price: 80, perGram: "0.48" }
-        ],
-        ingredients: "Appe Mango, Dry Bird Eye Chilli, Salt, Coconut Oil, Hing",
-        usage: "Serve chilled or at room temperature as a traditional drink."
-      },
-      {
-        name: "Malnad Natural Energy Drink",
-        tagline: "Sweet, Sour, Little Spicy & Tasty Energy Drink",
-        description: "With Liquid Jaggery, Tamarind and warming spices.",
-        pills: ["Tamarind & liquid jaggery", "Sweet, sour & a little spicy"],
-        perUnit: "ml",
-        image: "images/products/malnad-natural-energy-drink.webp",
-        prices: [
-          { label: "165ml", price: 80, perGram: "0.48" }
-        ],
-        ingredients: "Tamarind, Jaggery, Cumin Powder, Dry Ginger Powder, Pepper Powder, Salt",
-        usage: "Serve chilled or at room temperature as a traditional drink."
-      },
-      {
-        name: "Mango Pulp Refresher Drink",
-        tagline: "Made from Mango GuLa",
-        description: "A sweet-spicy ripe mango drink with jaggery and spices.",
-        pills: ["Ripe mango", "Made with jaggery"],
-        perUnit: "ml",
-        image: "images/products/mango-pulp-drink.webp",
-        prices: [
-          { label: "165ml", price: 80, perGram: "0.48" }
-        ],
-        ingredients: "Ripe Mango, Liquid Jaggery, Pepper Powder, Jeera Powder, Dry Ginger Powder, Salt",
-        usage: "Serve chilled or at room temperature as a traditional drink."
-      },
-      {
-        name: "All Three Drinks Combo",
-        badge: "Combo",
-        tagline: "One bottle of each drink",
-        description: "Appe Mango Shots, Malnad Natural Energy Drink and Mango Pulp Refresher Drink, 165ml each.",
-        pills: ["3 drinks", "495ml in total"],
-        perUnit: "ml",
-        image: "images/combo-drinks.jpg",
-        prices: [
-          { label: "3 × 165ml", price: 220, save: 20, perGram: "0.44" }
-        ]
-      }
-    ]
-  },
   {
     id: "gojju",
     label: "Gojju & Mango Specials",
@@ -212,88 +149,88 @@ const PRODUCT_CATEGORIES = [
         tagline: "Appe Midi + Jeerige Midi",
         description: "Both tender mango pickles together. The size shown is for each pickle.",
         pills: ["2 pickles", "Pick your size"],
-        image: "images/combo-pickles.jpg",
+        image: "images/products/combo-pickles.webp",
         prices: [
-          { label: "250g + 250g", price: 539, save: 56, perGram: "1.08" },
-          { label: "500g + 500g", price: 999, save: 191, perGram: "1.0" }
+          { label: "250g + 250g", price: 525, save: 23, perGram: "1.05" },
+          { label: "500g + 500g", price: 999, save: 39, perGram: "1.0" }
         ]
       }
     ]
   },
   {
-    id: "puliyogare",
-    label: "Puliyogare Gojju Specials",
-    icon: "images/icon-puliyogare.svg",
-    photo: "images/cat-puliyogare.jpg",
-    blurb: "Signature puliyogare mixes with bold, unique regional flavours.",
-    note: "Store cool & dry. Refrigerate for 2+ months shelf life. Use a clean, dry spoon.",
+    id: "oggarane",
+    label: "Oggarane Specials",
+    icon: "images/icon-oggarane.svg",
+    photo: "images/cat-oggarane.jpg",
+    blurb: "Signature Oggarane rice mixes with bold, unique regional flavours.",
+    note: "Store in a cool, dry place. Refrigerate for up to 6 months shelf life. Use a clean, dry spoon.",
     products: [
       {
-        name: "Appe Mango Puliyogare Gojju",
-        tagline: "Signature Appe Mango Puliyogare Mix",
-        description: "A premium Appe mango-flavoured puliyogare mix with a tangy, unique mango taste.",
+        name: "Appe Mango Oggarane",
+        tagline: "Signature Appe Mango Oggarane Rice Mix",
+        description: "A premium Appe mango-flavoured oggarane rice mix with a tangy, unique mango taste.",
         badge: "Signature",
-        pills: ["Appe mango", "Cold-pressed groundnut oil"],
-        image: "images/products/appe-mango-puliyogare-200g.webp",
+        pills: ["Appe mango", "Wood-pressed coconut oil"],
+        image: "images/products/appe-mango-oggarane-200g.webp",
         prices: [
-          { label: "100g", image: "images/products/appe-mango-puliyogare-100g.webp", price: 199, save: 19, perGram: "1.99" },
-          { label: "240g", image: "images/products/appe-mango-puliyogare-200g.webp", price: 399, save: 124.2, perGram: "1.66", highlight: "200g + 40g FREE · 20% Extra" }
+          { label: "100g", image: "images/products/appe-mango-oggarane-100g.webp", price: 199, perGram: "1.99" },
+          { label: "240g", image: "images/products/appe-mango-oggarane-200g.webp", price: 399, save: 78.6, perGram: "1.66", highlight: "200g + 40g FREE · 20% Extra" }
         ],
-        ingredients: "Appe Mango, Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Cold Pressed Groundnut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
-        storage: "Store cool & dry. Refrigerate for 2+ months shelf life. Use a clean, dry spoon."
+        ingredients: "Appe Mango, Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Wood Pressed Coconut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
+        storage: "Store in a cool, dry place. Refrigerate for up to 6 months shelf life. Use a clean, dry spoon."
       },
       {
-        name: "Nellikaayi Puliyogare Gojju",
-        tagline: "Signature Amla Puliyogare Mix",
-        description: "A unique amla-based puliyogare mix with tangy depth and traditional spice balance.",
+        name: "Nellikaayi Oggarane",
+        tagline: "Signature Amla Oggarane Rice Mix",
+        description: "A unique amla-based oggarane rice mix with tangy depth and traditional spice balance.",
         badge: "Signature",
-        pills: ["Amla", "Cold-pressed groundnut oil"],
-        image: "images/products/nellikaayi-puliyogare-200g.webp",
+        pills: ["Amla", "Wood-pressed coconut oil"],
+        image: "images/products/nellikaayi-oggarane-200g.webp",
         prices: [
-          { label: "100g", image: "images/products/nellikaayi-puliyogare-100g.webp", price: 149, save: 29, perGram: "1.49" },
-          { label: "240g", image: "images/products/nellikaayi-puliyogare-200g.webp", price: 299, save: 128.2, perGram: "1.25", highlight: "200g + 40g FREE · 20% Extra" }
+          { label: "100g", image: "images/products/nellikaayi-oggarane-100g.webp", price: 149, perGram: "1.49" },
+          { label: "240g", image: "images/products/nellikaayi-oggarane-200g.webp", price: 299, save: 58.6, perGram: "1.25", highlight: "200g + 40g FREE · 20% Extra" }
         ],
-        ingredients: "Amla, Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Cold Pressed Groundnut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
-        storage: "Store cool & dry. Refrigerate for 2+ months shelf life. Use a clean, dry spoon."
+        ingredients: "Amla, Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Wood Pressed Coconut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
+        storage: "Store in a cool, dry place. Refrigerate for up to 6 months shelf life. Use a clean, dry spoon."
       },
       {
-        name: "Karibevu Puliyogare Gojju",
-        tagline: "Signature Curry Leaf Puliyogare Mix",
-        description: "A curry leaf-flavoured puliyogare mix with a rich, aromatic taste.",
+        name: "Karibevu Oggarane",
+        tagline: "Signature Curry Leaf Oggarane Rice Mix",
+        description: "A curry leaf-flavoured oggarane rice mix with a rich, aromatic taste.",
         badge: "Signature",
-        pills: ["Curry leaf", "Cold-pressed groundnut oil"],
-        image: "images/products/karibevu-puliyogare-200g.webp",
+        pills: ["Curry leaf", "Wood-pressed coconut oil"],
+        image: "images/products/karibevu-oggarane-200g.webp",
         prices: [
-          { label: "100g", image: "images/products/karibevu-puliyogare-100g.webp", price: 149, save: 29, perGram: "1.49" },
-          { label: "240g", image: "images/products/karibevu-puliyogare-200g.webp", price: 299, save: 128.2, perGram: "1.25", highlight: "200g + 40g FREE · 20% Extra" }
+          { label: "100g", image: "images/products/karibevu-oggarane-100g.webp", price: 149, perGram: "1.49" },
+          { label: "240g", image: "images/products/karibevu-oggarane-200g.webp", price: 299, save: 58.6, perGram: "1.25", highlight: "200g + 40g FREE · 20% Extra" }
         ],
-        ingredients: "Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Cold Pressed Groundnut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
-        storage: "Store cool & dry. Refrigerate for 2+ months shelf life. Use a clean, dry spoon."
+        ingredients: "Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Wood Pressed Coconut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
+        storage: "Store in a cool, dry place. Refrigerate for up to 6 months shelf life. Use a clean, dry spoon."
       },
       {
-        name: "Veelyadele Puliyogare Gojju",
-        tagline: "Signature Paan Leaf Puliyogare Mix",
-        description: "A unique paan leaf-flavoured puliyogare mix with a bold regional taste.",
+        name: "Veelyadele Oggarane",
+        tagline: "Signature Paan Leaf Oggarane Rice Mix",
+        description: "A unique paan leaf-flavoured oggarane rice mix with a bold regional taste.",
         badge: "Signature",
-        pills: ["Paan leaf", "Cold-pressed groundnut oil"],
-        image: "images/products/veelyadele-puliyogare-200g.webp",
+        pills: ["Paan leaf", "Wood-pressed coconut oil"],
+        image: "images/products/veelyadele-oggarane-200g.webp",
         prices: [
-          { label: "100g", image: "images/products/veelyadele-puliyogare-100g.webp", price: 149, save: 29, perGram: "1.49" },
-          { label: "240g", image: "images/products/veelyadele-puliyogare-200g.webp", price: 299, save: 128.2, perGram: "1.25", highlight: "200g + 40g FREE · 20% Extra" }
+          { label: "100g", image: "images/products/veelyadele-oggarane-100g.webp", price: 149, perGram: "1.49" },
+          { label: "240g", image: "images/products/veelyadele-oggarane-200g.webp", price: 299, save: 58.6, perGram: "1.25", highlight: "200g + 40g FREE · 20% Extra" }
         ],
-        ingredients: "Paan Leaf, Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Cold Pressed Groundnut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
-        storage: "Store cool & dry. Refrigerate for 2+ months shelf life. Use a clean, dry spoon."
+        ingredients: "Paan Leaf, Sesame Seeds, Dry Coconut, Chilli Powder, Groundnut, Cumin, Black Pepper, Fenugreek, Coriander, Asafoetida, Red Chilli Powder, Wood Pressed Coconut Oil, Turmeric, Curry Leaves, Urad Dal, Chana Dal",
+        storage: "Store in a cool, dry place. Refrigerate for up to 6 months shelf life. Use a clean, dry spoon."
       },
       {
-        name: "Puliyogare Gojju Combo",
+        name: "Oggarane Combo",
         badge: "Combo",
         tagline: "All four Signature flavours",
-        description: "Appe Mango, Nellikaayi, Karibevu and Veelyadele puliyogare gojju. The size shown is for each flavour.",
+        description: "Appe Mango, Nellikaayi, Karibevu and Veelyadele Oggarane. The size shown is for each flavour.",
         pills: ["4 flavours", "Pick your size"],
-        image: "images/combo-puliyogare.jpg",
+        image: "images/products/combo-oggarane.webp",
         prices: [
-          { label: "4 × 100g", price: 529, save: 223, perGram: "1.32" },
-          { label: "4 × 240g", price: 1199, save: 605.8, perGram: "1.25", highlight: "200g + 40g FREE each" }
+          { label: "4 × 100g", price: 625, save: 21, perGram: "1.56" },
+          { label: "4 × 240g", price: 1250, save: 46, perGram: "1.30", highlight: "200g + 40g FREE each" }
         ]
       }
     ]
@@ -301,9 +238,9 @@ const PRODUCT_CATEGORIES = [
   {
     id: "mixes",
     photo: "images/cat-mixes.jpg",
-    label: "Instant Mixes",
+    label: "Take-Home Mixes",
     icon: "images/icon-mixes.svg",
-    blurb: "Instant moringa soup and tulasi health drink mixes.",
+    blurb: "Instant moringa soup and tulasi healthy drink mixes.",
     products: [
       {
         name: "Instant Moringa Soup Mix",
@@ -318,9 +255,9 @@ const PRODUCT_CATEGORIES = [
         usage: "Mix 1 teaspoon of powder in 200ml of hot water. Add a quarter lime juice and have it instantly."
       },
       {
-        name: "Tulasi Health Drink Mix",
-        tagline: "Instant tulasi health drink mix",
-        description: "An instant mix for tulasi health drink.",
+        name: "Tulasi Healthy Drink Mix",
+        tagline: "Traditional herbal drink mix",
+        description: "A traditional herbal drink mix with tulasi, jaggery and warming spices.",
         pills: ["Instant mix", "Tulasi"],
         image: "images/products/tulasi-mix-100g.webp",
         prices: [
@@ -328,6 +265,17 @@ const PRODUCT_CATEGORIES = [
         ],
         ingredients: "Organic Jaggery, Tulasi, Coriander Seeds, Cumin, Dry Ginger, Pepper, Omkaalu, Hippali, Neggina Mullu, Chittaratta Beru, Sugandhi Beru, Jeshtamadhu, Vayuvilanga, Ashwagandha, Jaayikaayi, Baje, Lavanga, Elakki, Amruthaballi",
         usage: "For 100ml of hot milk or water, add 10ml of the mix and have it instantly."
+      },
+      {
+        name: "Mix Combo",
+        badge: "Combo",
+        tagline: "Moringa + Tulasi mix",
+        description: "Instant Moringa Soup Mix and Tulasi Healthy Drink Mix together, 100g each.",
+        pills: ["2 mixes", "100g each"],
+        image: "images/products/combo-mixes.webp",
+        prices: [
+          { label: "100g + 100g", price: 375, save: 23, perGram: "1.88" }
+        ]
       }
     ]
   }

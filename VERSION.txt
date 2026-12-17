@@ -1,8 +1,15 @@
 Havyaka Swaada Website
-Version: 1.7.2
+Version: 1.8.2
 Released: 2026-12-02
 
 Changelog:
+- 1.8.2 (2026-12-18): Packaged Foods: Traditional Drinks category removed (drinks live on the main page). Take-Home Mixes category photo enlarged.
+- 1.8.0 (2026-12-18): Packaged Foods. Puliyogare Gojju renamed to Oggarane everywhere (category, products, links, FAQ, storage
+  note, main-site references). New 100g and 200g tub photos for all four Oggarane flavours and the Tulasi Healthy Drink Mix.
+  Prices and combos updated from the new price list: Oggarane combo Rs 625 / Rs 1,250, pickle combo 250g+250g Rs 525, new Mix
+  combo (Moringa + Tulasi) Rs 375. Drinks now 100ml Rs 50, 200ml Rs 80, 250ml Rs 100 (old 165ml sizes and the 3-drink combo removed).
+  Oggarane ingredients/storage follow the pack label (wood pressed coconut oil; refrigerate up to 6 months). New "Our Range & Combo
+  Offers" price-list banner section. Take-Home Mixes category photo now shows both the Moringa pouch and the Tulasi tub. "Instant Mixes" renamed "Take-Home Mixes".
 - 1.7.2 (2026-12-18): Inline error under Pincode when it does not start with 56 (non-Bengaluru) or is not 6 digits.
 - 1.7.1 (2026-12-18): Delivery address split into House/Flat, Street & area, Landmark, City (fixed: Bengaluru, read-only) and Pincode (6 digits, 56xxxx).
 - 1.7.0 (2026-12-18): Receive-option details in the pre-order panel. The slot is now the pickup time (we need time to prepare).
