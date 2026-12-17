@@ -54,6 +54,88 @@
     return Object.keys(cart).reduce(function (sum, k) { return sum + (cart[k].price || 0) * cart[k].qty; }, 0);
   }
 
+  /* ---------------- Pre-order: time slot + Porter choice ----------------
+     Slots are hourly windows that start at least MIN_GAP_MIN minutes from now (India time),
+     inside the kitchen's working hours. Only SLOT_COUNT options are shown. */
+  var MIN_GAP_MIN = 60;
+  var SLOT_COUNT = 3;
+  var OPEN_HOUR = 8;     // first slot starts at 8 AM
+  var CLOSE_HOUR = 22;   // last slot ends at 10 PM
+  var PORTER_OPTIONS = {
+    pickup: { label: "I'll collect it myself", sub: "Pick up from J P Nagar VIII Phase, behind Sri Sri Academy. No Porter fee.", msg: "I will collect it myself (self pickup)" },
+    own:  { label: "I'll book my own Porter", sub: "Book a Porter to collect your order from us. No Porter fee to pay us.", msg: "I will book my own Porter" },
+    book: { label: "Book the Porter for me", sub: "I'll pay the Porter fee, based on distance:",
+            rates: ["Within 3 km \u00B7 \u20B950", "Within 5 km \u00B7 \u20B975", "Beyond 5 km \u00B7 custom price"],
+            note: "We'll confirm the exact fee on WhatsApp once we have your location.",
+            msg: "Please book the Porter for me. Fee to be confirmed by distance (\u20B950 within 3 km, \u20B975 within 5 km, custom price beyond 5 km)" }
+  };
+  var sel = { slot: null, porter: null };
+  var form = { name: "", flat: "", area: "", landmark: "", pincode: "", alt: "", pin: "" };
+  var pinStatus = "";
+  var PICKUP_AREA = "J P Nagar VIII Phase, behind Sri Sri Academy, Bengaluru";
+
+  function phoneDigits(v) {
+    var d = String(v || "").replace(/\D/g, "");
+    if (d.length > 10) d = d.slice(-10);
+    return d;
+  }
+
+  function istWallNow() {
+    var f = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    var p = {};
+    f.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+  }
+
+  function hourLabel(h) { return ((h % 12) || 12) + " " + (h % 24 < 12 ? "AM" : "PM"); }
+
+  function computeSlots() {
+    var now = istWallNow();
+    var todayStart = Math.floor(now / 86400000) * 86400000;
+    var t = new Date(now + MIN_GAP_MIN * 60000);
+    var h = t.getUTCHours();
+    if (t.getUTCMinutes() > 0 || t.getUTCSeconds() > 0) h++;
+    var dayMs = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+    while (h >= 24) { h -= 24; dayMs += 86400000; }
+    var out = [];
+    while (out.length < SLOT_COUNT) {
+      if (h < OPEN_HOUR) h = OPEN_HOUR;
+      if (h >= CLOSE_HOUR) { dayMs += 86400000; h = OPEN_HOUR; continue; }
+      var diff = Math.round((dayMs - todayStart) / 86400000);
+      var date = new Date(dayMs).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "");
+      out.push({
+        key: dayMs + "-" + h,
+        day: diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : date,
+        date: date,
+        time: hourLabel(h) + " \u2013 " + hourLabel(h + 1)
+      });
+      h++;
+    }
+    return out;
+  }
+
+  function currentSlot() {
+    var slots = computeSlots();
+    for (var i = 0; i < slots.length; i++) if (slots[i].key === sel.slot) return slots[i];
+    return null;
+  }
+
+  // What is still missing before the pre-order can be sent (null = complete)
+  function firstMissing() {
+    if (!currentSlot()) return { id: "optSlot", msg: "Please choose a pickup time slot to continue." };
+    if (!sel.porter) return { id: "optPorter", msg: "Please choose how you would like to receive it." };
+    if (sel.porter === "book") {
+      if (form.flat.trim().length < 2) return { id: "fFlat", msg: "Please enter your house / flat number and building name." };
+      if (form.area.trim().length < 3) return { id: "fArea", msg: "Please enter your street and area." };
+      if (form.landmark.trim().length < 2) return { id: "fLandmark", msg: "Please add a landmark near your address." };
+      if (!/^56\d{4}$/.test(form.pincode)) return { id: "fPin", msg: "Please enter a valid 6-digit Bengaluru pincode (starts with 56)." };
+      if (phoneDigits(form.alt).length !== 10) return { id: "fAlt", msg: "Please enter a valid 10-digit alternate phone number." };
+    }
+    return null;
+  }
+  function orderComplete() { return !firstMissing(); }
+
   function buildOrderMessage() {
     var keys = Object.keys(cart);
     if (keys.length === 0) return DEFAULT_ORDER_MESSAGE;
@@ -67,13 +149,33 @@
         "   \u20B9" + item.price + " x " + item.qty + " = \u20B9" + (item.price * item.qty);
     });
 
-    return (
-      "Hello Havyaka Swaada, I want to place an order:\n\n" +
+    var slot = currentSlot();
+    var porter = sel.porter ? PORTER_OPTIONS[sel.porter] : null;
+    var msg =
+      "Hello Havyaka Swaada, I want to place a pre-order:\n\n" +
       lines.join("\n") +
       "\n\nTotal items: " + units +
-      "\nTotal Amount: \u20B9" + cartTotalAmount() + " (excluding delivery)" +
-      "\n\nDelivery: \u20B950 within 3 km, \u20B975 above 3 km and within 5 km."
-    );
+      "\nItems total: \u20B9" + cartTotalAmount();
+    if (sel.porter === "book") msg += "\nPorter fee: To be confirmed by distance (not included above)";
+    else if (sel.porter === "own") msg += "\nPorter fee: Not applicable (own Porter)";
+    else if (sel.porter === "pickup") msg += "\nPorter fee: Not applicable (self pickup)";
+    msg += "\nTotal Amount: \u20B9" + cartTotalAmount() + (sel.porter === "book" ? " + Porter fee" : "");
+    if (slot) msg += "\n\nPre-order pickup slot: " + slot.date + ", " + slot.time;
+    if (sel.porter === "pickup") msg += "\nCollection: I will collect it myself (self pickup)";
+    else if (sel.porter === "own") msg += "\nPorter: I will book my own Porter and it will reach you within this slot";
+    else if (sel.porter === "book") {
+      msg += "\nPorter: Please book the Porter for me. Fee to be confirmed by distance (\u20B950 within 3 km, \u20B975 within 5 km, custom price beyond 5 km)";
+      msg += "\n\nDelivery details:";
+      if (form.name.trim()) msg += "\nName: " + form.name.trim();
+      msg += "\nHouse / Flat: " + form.flat.trim();
+      msg += "\nStreet / Area: " + form.area.trim();
+      msg += "\nLandmark: " + form.landmark.trim();
+      msg += "\nCity: Bengaluru";
+      msg += "\nPincode: " + form.pincode;
+      msg += "\nAlternate phone: " + phoneDigits(form.alt);
+      if (form.pin) msg += "\nLocation pin: " + form.pin;
+    }
+    return msg;
   }
 
   function cartTotalQty() {
@@ -105,8 +207,163 @@
         '</div>'
       );
     }).join("");
-    wrap.innerHTML = itemsHtml +
-      '<div class="order-bar__total"><span>Total (excl. delivery)</span><strong>&#8377;' + cartTotalAmount() + '</strong></div>';
+    wrap.innerHTML = itemsHtml;
+  }
+
+  /* ---------------- Pre-order options inside the order panel ---------------- */
+  function renderOrderOptions() {
+    var box = document.getElementById("orderBarOptions");
+    if (!box) return;
+    if (Object.keys(cart).length === 0) { box.innerHTML = ""; return; }
+    var slots = computeSlots();
+    if (sel.slot && !slots.some(function (s) { return s.key === sel.slot; })) sel.slot = null;
+
+    var slotHtml = slotChipsHtml(slots);
+
+    var porterHtml = Object.keys(PORTER_OPTIONS).map(function (k) {
+      var o = PORTER_OPTIONS[k], on = sel.porter === k;
+      var rates = o.rates
+        ? '<ul class="porter-rates">' + o.rates.map(function (r) { return "<li>" + r + "</li>"; }).join("") + '</ul><small class="porter-note">' + o.note + '</small>'
+        : "";
+      return '<button type="button" class="porter-opt' + (on ? " is-on" : "") + '" role="radio" aria-checked="' + on + '" data-porter="' + k + '">' +
+        '<span class="porter-opt__dot"></span>' +
+        '<span class="porter-opt__text"><strong>' + o.label + '</strong><small>' + o.sub + '</small>' + rates + '</span></button>';
+    }).join("");
+
+    box.innerHTML =
+      '<div class="preorder-note"><span class="preorder-note__tag">Pre-order</span> Your order is prepared fresh, so please choose a pickup time. This is when you, your Porter or ours will collect it from us.</div>' +
+      '<div class="opt-block" id="optSlot"><h5>1. Choose your pickup time</h5><div class="slot-grid" id="slotGrid" role="radiogroup" aria-label="Pickup time slot">' + slotHtml + '</div>' +
+      '<p class="opt-help">Earliest pickup is at least 1 hour from now.</p></div>' +
+      '<div class="opt-block" id="optPorter"><h5>2. How would you like to receive it?</h5><div class="porter-list" role="radiogroup" aria-label="Porter option">' + porterHtml + '</div></div>' +
+      '<div class="recv-detail" id="recvDetail"></div>' +
+      '<div class="order-bar__totals" id="orderBarTotals"></div>';
+    renderDetail();
+    renderTotals();
+  }
+
+  function slotChipsHtml(slots) {
+    return slots.map(function (s) {
+      var on = s.key === sel.slot;
+      return '<button type="button" class="slot-chip' + (on ? " is-on" : "") + '" role="radio" aria-checked="' + on + '" data-slot="' + s.key + '">' +
+        '<span class="slot-chip__day">' + s.day + '</span><span class="slot-chip__time">' + s.time + '</span></button>';
+    }).join("");
+  }
+
+  // Refresh only the slot chips (used by the timer so typing in the form is never disturbed)
+  function renderSlotGrid() {
+    var grid = document.getElementById("slotGrid");
+    if (!grid) return;
+    var slots = computeSlots(), before = sel.slot;
+    if (sel.slot && !slots.some(function (s) { return s.key === sel.slot; })) sel.slot = null;
+    grid.innerHTML = slotChipsHtml(slots);
+    if (before !== sel.slot) renderDetail();
+  }
+
+  // Inline pincode message so the person knows why Send is disabled
+  function pinError(final) {
+    var v = form.pincode;
+    if (!v) return final ? "Please enter your 6-digit pincode." : "";
+    if (v.length >= 2 && v.slice(0, 2) !== "56") return "Sorry, we deliver only within Bengaluru. Bengaluru pincodes start with 56.";
+    if (final && v.length < 6) return "Pincode must be 6 digits.";
+    return "";
+  }
+  function showPinError(final) {
+    var el = document.getElementById("pinErr"), inp = document.getElementById("fPin");
+    if (!el) return;
+    var m = pinError(final);
+    el.hidden = !m; el.textContent = m;
+    if (inp) inp.classList.toggle("is-invalid", !!m);
+  }
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+  // Instructions / form shown right under the "how would you like to receive it" choice
+  function renderDetail() {
+    var box = document.getElementById("recvDetail");
+    if (!box) return;
+    if (!sel.porter) { box.innerHTML = ""; return; }
+    var slot = currentSlot();
+    var when = slot ? slot.time : null;
+    var dayTxt = slot ? (slot.day === "Today" || slot.day === "Tomorrow" ? slot.day + ", " + slot.date : slot.date) : "";
+    var pick = !slot ? '<p class="recv-card__line">Choose a pickup time above and we will show you exactly when to come.</p>' : "";
+
+    if (sel.porter === "pickup") {
+      box.innerHTML = '<div class="recv-card"><span class="recv-card__tag">Self pickup</span>' +
+        (slot ? '<strong>Please arrive between ' + when + '</strong><span class="recv-card__day">' + dayTxt + '</span>' : "") + pick +
+        '<p class="recv-card__line">Pick up at <b>' + PICKUP_AREA + '</b>.</p>' +
+        '<p class="recv-card__small">We will share the exact location pin on WhatsApp once we confirm your pre-order.</p></div>';
+      return;
+    }
+    if (sel.porter === "own") {
+      box.innerHTML = '<div class="recv-card"><span class="recv-card__tag">Your Porter</span>' +
+        (slot ? '<strong>Please book your Porter to reach us between ' + when + '</strong><span class="recv-card__day">' + dayTxt + '</span>' : "") + pick +
+        '<p class="recv-card__line">Pickup address: <b>' + PICKUP_AREA + '</b>.</p>' +
+        '<p class="recv-card__small">We will share the exact location pin on WhatsApp once we confirm, so you can add it in the Porter app. Please make sure the driver arrives within your slot.</p></div>';
+      return;
+    }
+    // Book the Porter for me
+    box.innerHTML = '<div class="recv-card"><span class="recv-card__tag">We book the Porter</span>' +
+      (slot ? '<strong>Our Porter will collect your order between ' + when + '</strong><span class="recv-card__day">' + dayTxt + '</span>' : "") + pick +
+      '<p class="recv-card__small">Delivery time depends on distance. We will confirm the Porter fee and arrival on WhatsApp.</p></div>' +
+      '<div class="recv-form"><h5>Where should we deliver?</h5>' +
+        '<label for="fName">Your name <em>(optional)</em></label>' +
+        '<input id="fName" data-field="name" type="text" autocomplete="name" value="' + esc(form.name) + '">' +
+        '<label for="fFlat">House / Flat no. &amp; building <b>*</b></label>' +
+        '<input id="fFlat" data-field="flat" type="text" autocomplete="address-line1" placeholder="e.g. 12, Sri Nilaya, 2nd Floor" value="' + esc(form.flat) + '">' +
+        '<label for="fArea">Street &amp; area <b>*</b></label>' +
+        '<input id="fArea" data-field="area" type="text" autocomplete="address-line2" placeholder="e.g. 3rd Cross, J P Nagar 7th Phase" value="' + esc(form.area) + '">' +
+        '<label for="fLandmark">Landmark <b>*</b></label>' +
+        '<input id="fLandmark" data-field="landmark" type="text" placeholder="e.g. opposite the temple / near the metro" value="' + esc(form.landmark) + '">' +
+        '<div class="recv-row"><div><label for="fCity">City</label>' +
+        '<input id="fCity" type="text" value="Bengaluru" readonly tabindex="-1" aria-readonly="true"></div>' +
+        '<div><label for="fPin">Pincode <b>*</b></label>' +
+        '<input id="fPin" data-field="pincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="560xxx" aria-describedby="pinErr" value="' + esc(form.pincode) + '"></div></div>' +
+        '<p class="recv-form__err" id="pinErr" role="alert" hidden></p>' +
+        '<p class="recv-form__help">We deliver within Bengaluru only.</p>' +
+        '<label for="fAlt">Alternate phone number <b>*</b></label>' +
+        '<input id="fAlt" data-field="alt" type="tel" inputmode="numeric" placeholder="For the Porter driver to call" autocomplete="tel" value="' + esc(form.alt) + '">' +
+        '<p class="recv-form__help">Can be the same as your WhatsApp number.</p>' +
+        '<div class="pin-row">' +
+          (form.pin
+            ? '<span class="pin-ok">&#10003; Location pin added</span><button type="button" class="pin-btn pin-btn--ghost" data-clear-pin>Remove</button>'
+            : '<button type="button" class="pin-btn" data-share-loc>&#9906; Share my current location <em>(optional)</em></button>') +
+        '</div>' +
+        '<p class="recv-form__help" id="pinStatus">' + esc(pinStatus) + '</p>' +
+      '</div>';
+  }
+
+  function renderTotals() {
+    var t = document.getElementById("orderBarTotals");
+    if (!t) return;
+    var fee = sel.porter === "book" ? "Based on distance" : sel.porter ? "&mdash;" : "Choose option";
+    var label = sel.porter === "book" ? "Total (+ Porter fee)" : "Total Amount";
+    t.innerHTML =
+      '<div><span>Items total</span><span>&#8377;' + cartTotalAmount() + '</span></div>' +
+      '<div><span>Porter fee</span><span>' + fee + '</span></div>' +
+      '<div class="order-bar__total"><span>' + label + '</span><strong>&#8377;' + cartTotalAmount() + '</strong></div>';
+  }
+
+  function updateSendState() {
+    var sendBtn = document.getElementById("orderBarSend");
+    var hint = document.getElementById("orderBarHint");
+    var hasItems = Object.keys(cart).length > 0;
+    var ok = !hasItems || orderComplete();
+    if (sendBtn) { sendBtn.classList.toggle("is-disabled", !ok); sendBtn.setAttribute("aria-disabled", ok ? "false" : "true"); }
+    if (hint) {
+      if (ok) { if (!hint.classList.contains("is-ok")) hint.hidden = true; }
+      else {
+        hint.hidden = false;
+        hint.classList.remove("is-ok");
+        hint.textContent = firstMissing().msg;
+      }
+    }
+    var label = document.getElementById("orderBarLabel"), bubble = document.getElementById("orderBarBubble");
+    if (label && bubble) {
+      var n = cartTotalQty();
+      label.hidden = n === 0;
+      bubble.classList.toggle("has-items", n > 0);
+      label.textContent = n > 0 ? "View pre-order \u00B7 \u20B9" + cartTotalAmount() : "";
+    }
   }
 
   function refreshOrderLinks() {
@@ -132,6 +389,17 @@
     }
 
     renderOrderBarItems();
+    renderOrderOptions();
+    updateSendState();
+  }
+
+  // Re-point the WhatsApp links after a selection change (no panel re-render)
+  function refreshOrderLinks_light() {
+    var link = waLink(buildOrderMessage());
+    document.querySelectorAll("[data-whatsapp-cta]").forEach(function (el) { el.href = link; });
+    var sendBtn = document.getElementById("orderBarSend");
+    if (sendBtn) sendBtn.href = link;
+    updateSendState();
   }
 
   function wireOrderBar() {
@@ -151,10 +419,85 @@
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
+        sel = { slot: null, porter: null }; form = { name: "", flat: "", area: "", landmark: "", pincode: "", alt: "", pin: "" }; pinStatus = "";
         Object.keys(cart).forEach(function (key) { setQty(key, 0); });
         panel.hidden = true;
       });
     }
+
+    // Time slot / receive-option / location choices (updated in place so the panel stays open)
+    panel.addEventListener("click", function (e) {
+      var slotBtn = e.target.closest("[data-slot]");
+      var porterBtn = e.target.closest("[data-porter]");
+      var shareBtn = e.target.closest("[data-share-loc]");
+      var clearPin = e.target.closest("[data-clear-pin]");
+      if (!slotBtn && !porterBtn && !shareBtn && !clearPin) return;
+      e.stopPropagation();
+      if (shareBtn) {
+        if (!navigator.geolocation) { pinStatus = "Location sharing is not available. Please type your address."; renderDetail(); return; }
+        pinStatus = "Getting your location\u2026"; renderDetail();
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          form.pin = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+          pinStatus = "This is your current location. Please make sure the address above is where you want delivery."; renderDetail(); refreshOrderLinks_light();
+        }, function () {
+          pinStatus = "Could not get your location. Please type your address instead."; renderDetail();
+        }, { enableHighAccuracy: true, timeout: 10000 });
+        return;
+      }
+      if (clearPin) { form.pin = ""; pinStatus = ""; renderDetail(); refreshOrderLinks_light(); return; }
+      if (slotBtn) sel.slot = slotBtn.getAttribute("data-slot");
+      if (porterBtn) sel.porter = porterBtn.getAttribute("data-porter");
+      panel.querySelectorAll("[data-slot]").forEach(function (b) {
+        var on = b.getAttribute("data-slot") === sel.slot; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on);
+      });
+      panel.querySelectorAll("[data-porter]").forEach(function (b) {
+        var on = b.getAttribute("data-porter") === sel.porter; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on);
+      });
+      renderDetail();
+      renderTotals();
+      refreshOrderLinks_light();
+    });
+
+    panel.addEventListener("focusout", function (e) { if (e.target.id === "fPin") showPinError(true); });
+
+    // Typing in the delivery form
+    panel.addEventListener("input", function (e) {
+      var f = e.target.getAttribute && e.target.getAttribute("data-field");
+      if (!f) return;
+      if (f === "pincode") e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+      form[f] = e.target.value;
+      if (f === "pincode") showPinError(false);
+      refreshOrderLinks_light();
+    });
+
+    // Any "Order on WhatsApp" button: if something is still missing, open the panel and point to it
+    document.addEventListener("click", function (e) {
+      var cta = e.target.closest("[data-whatsapp-cta], #orderBarSend");
+      if (!cta) return;
+      if (cartTotalQty() === 0) return;
+      var missing = firstMissing();
+      if (!missing) {
+        if (cta.id === "orderBarSend") {
+          var h = document.getElementById("orderBarHint");
+          if (h) { h.hidden = false; h.classList.add("is-ok"); h.textContent = "Opening WhatsApp\u2026 we will confirm your pre-order there and share the exact pickup location pin."; }
+        }
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      panel.hidden = false;
+      var target = document.getElementById(missing.id);
+      if (target) {
+        var block = target.closest(".opt-block, .recv-form") || target;
+        block.classList.remove("is-nudged"); void block.offsetWidth; block.classList.add("is-nudged");
+        target.scrollIntoView({ block: "center", behavior: "smooth" });
+        if (/^f/.test(missing.id)) target.focus({ preventScroll: true });
+        if (missing.id === "fPin") showPinError(true);
+      }
+    }, true);
+
+    // Keep the slot list fresh while the page stays open
+    setInterval(function () { if (cartTotalQty() > 0) { renderSlotGrid(); updateSendState(); refreshOrderLinks_light(); } }, 30000);
 
     document.addEventListener("click", function (e) {
       var wrap = document.getElementById("orderBar");
@@ -418,6 +761,7 @@
       var q = cart[key] ? cart[key].qty : 0;
       btn.textContent = "Added \u2713 (" + q + " in order)";
       n = 1; show();
+      setTimeout(function () { var pnl = document.getElementById("orderBarPanel"); if (pnl) pnl.hidden = false; }, 0);
       setTimeout(function () { btn.textContent = "Add Thaali to Order"; }, 2200);
     });
     show();
@@ -485,29 +829,91 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------------- Gentle fade-up reveal (skipped for reduced motion) ---------------- */
+  /* ---------------- Scroll reveal (slide in from up / left / right / zoom, staggered) ----------------
+     Same feel as the Uppittu site: slow 1s ease, 50-60px travel, soft stagger. */
+  var REVEAL_MAP = [
+    [".section-head", "up", 0],
+    [".cat-jump-wrap", "up", 0],
+    [".category-section-head", "left", 0],
+    [".category-banner", "zoom", 0],
+    [".product-card", "up", 3],
+    [".tastes-band__box", "zoom", 0],
+    [".intro-copy", "left", 0],
+    [".intro-point", "up", 1],
+    [".about-visual", "left", 0],
+    [".about-copy", "right", 0],
+    [".step-card", "up", 1],
+    [".how-to-order-cta", "up", 0],
+    [".faq-item", "up", 1],
+    [".contact-card", "left", 0],
+    [".contact-cta", "right", 0],
+    [".footer-grid > *", "up", 1]
+  ];
+
+  function tagReveals() {
+    REVEAL_MAP.forEach(function (rule) {
+      var sel = rule[0], anim = rule[1], group = rule[2];
+      var seen = new Map();
+      document.querySelectorAll(sel).forEach(function (el) {
+        el.classList.add("reveal");
+        if (!el.hasAttribute("data-anim")) el.setAttribute("data-anim", anim);
+        if (group) {
+          var p = el.parentElement, n = seen.get(p) || 0;
+          seen.set(p, n + 1);
+          // group = 1 means stagger every sibling; group = N means stagger per column of N
+          var step = group === 1 ? n : n % group;
+          el.style.setProperty("--d", (Math.min(step, 5) * 0.12).toFixed(2) + "s");
+        }
+      });
+    });
+  }
+
   function wireReveal() {
+    tagReveals();
     var items = document.querySelectorAll(".reveal");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("is-in"); });
       return;
     }
+    function show(el) {
+      el.classList.add("is-in");
+      // Drop the stagger delay once revealed so hover effects stay instant
+      setTimeout(function () { el.style.setProperty("--d", "0s"); }, 1600);
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          el.classList.add("is-in");
-          io.unobserve(el);
-          // Drop the stagger delay once revealed so hover effects stay instant
-          setTimeout(function () { el.style.transitionDelay = ""; }, 1000);
-        }
+        if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    items.forEach(function (el, i) {
-      el.style.transitionDelay = ((i % 5) * 60) + "ms";
-      io.observe(el);
-    });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+    // Safety net: never leave on-screen content hidden
+    setTimeout(function () {
+      items.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) show(el); });
+    }, 2500);
+  }
+
+  /* ---------------- Count-up numbers (About stats) ---------------- */
+  function wireCountUp() {
+    var els = document.querySelectorAll("[data-count]");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function run(el) {
+      var end = parseInt(el.getAttribute("data-count"), 10), suffix = el.getAttribute("data-suffix") || "";
+      if (reduce) { el.textContent = end + suffix; return; }
+      var start = null, dur = 1600;
+      function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(end * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!("IntersectionObserver" in window)) { els.forEach(run); return; }
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    els.forEach(function (el) { co.observe(el); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -522,6 +928,7 @@
     wireHeaderScroll();
     wireScrollSpy();
     wireReveal();
+    wireCountUp();
     setYear();
   });
 })();

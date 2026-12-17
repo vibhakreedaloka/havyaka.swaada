@@ -1,8 +1,28 @@
 Havyaka Swaada Website
-Version: 1.5.19
+Version: 1.7.2
 Released: 2026-12-02
 
 Changelog:
+- 1.7.2 (2026-12-18): Inline error under Pincode when it does not start with 56 (non-Bengaluru) or is not 6 digits.
+- 1.7.1 (2026-12-18): Delivery address split into House/Flat, Street & area, Landmark, City (fixed: Bengaluru, read-only) and Pincode (6 digits, 56xxxx).
+- 1.7.0 (2026-12-18): Receive-option details in the pre-order panel. The slot is now the pickup time (we need time to prepare).
+  Self pickup / own Porter show when to arrive / when the Porter must reach us plus the public area address (exact pin is sent
+  on WhatsApp after confirmation, not published on the site). "Book the Porter for me" asks for delivery address, landmark,
+  alternate phone (required), optional name and an optional "share my current location" pin; all go into the WhatsApp message.
+- 1.6.4 (2026-12-18): Added "I'll collect it myself" (self pickup) as a third receive option in the pre-order panel.
+- 1.6.3 (2026-12-18): Porter choice is now two options: own Porter, or "Book the Porter for me" showing the distance-based fee (Rs 50 within 3 km, Rs 75 within 5 km, custom beyond 5 km). Total excludes the Porter fee; WhatsApp message says the fee is confirmed by distance.
+- 1.6.2 (2026-12-18): Order panel heading is now "Your Pre-Order"; send button and floating button say Pre-Order.
+- 1.6.1 (2026-12-18): Pre-order flow in the order panel. After choosing items the customer picks one of 3 hourly time
+  slots (earliest at least 1 hour away, India time, 8 AM-10 PM; rolls over to tomorrow when needed), then chooses to book
+  their own Porter or have us book it and pay the Porter fee (Rs 50 within 3 km / Rs 75 for 3-5 km). Totals include the
+  Porter fee. WhatsApp message now carries the slot, Porter choice and total. Floating button shows "View order".
+- 1.6.0 (2026-12-18): Brand restructure. havyakaswaada.com = Havyaka Swaada Restaurants (meals & drinks).
+  The former Havyaka Tastes site now lives at havyakaswaada.com/packaged-foods/ as Havyaka Swaada Packaged Foods
+  (pickles, gojju, puliyogare, mixes, drinks). havyakatastes.com is no longer used. The "Looking for something else?"
+  band, FAQ and footer link on the home page now point to packaged-foods/. Packaged Foods uses the shared policy
+  pages at the site root, the Roboto Serif font, the scroll animations and the itemised WhatsApp message with Total Amount.
+- 1.5.21 (2026-12-18): Display font changed from Playfair Display to Roboto Serif.
+- 1.5.20 (2026-12-18): Scroll animations like the Uppittu site: slide in from up/left/right/zoom with stagger, hero headline rise, hero entrance sequence, count-up stats. Fixed hero image alt text (Mango Oggarane Rice).
 - 1.5.19 (2026-12-02): WhatsApp order message lists price x qty per item, total items, Total Amount (excl. delivery) and delivery rates; cart panel shows the total.
 - 1.5.18 (2026-12-02): New square photos for Curd Rice, Kotte Kadubu, Sapadabakshya and Spicy Mango Rice.
 - 1.5.17 (2026-12-02): Product photos are now 1:1 so the whole image is visible.

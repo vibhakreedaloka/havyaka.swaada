@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Mulish:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@500;600;700&family=Mulish:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -69,11 +69,11 @@
   <section class="hero hero--center">
     <div class="container hero-center">
       <span class="eyebrow">Pre-order &middot; Freshly prepared</span>
-      <h1>Havyaka <span class="u-gold">Thaali</span></h1>
+      <h1><span class="line"><span>Havyaka</span></span> <span class="line"><span class="u-gold">Thaali</span></span></h1>
       <p class="kannada-line">ಹವ್ಯಕ ಥಾಲಿ &middot; ಸಾಂಪ್ರದಾಯಿಕ, ಆರೋಗ್ಯಕರ, ರುಚಿಕರ.</p>
 
       <div class="hero-stage hero-stage--thaali">
-        <img class="hero-photo" src="images/hero-thaali.webp" width="1098" height="759" alt="Thaali tray with Spicy Mango Rice, Sapadabakshya, Havyaka Curd Rice, Appe Mango Puliyogare and Mango Midi Uppinakaayi" fetchpriority="high">
+        <img class="hero-photo" src="images/hero-thaali.webp" width="1098" height="759" alt="Thaali tray with Spicy Mango Rice, Sapadabakshya, Havyaka Curd Rice, Mango Oggarane Rice and Mango Midi Uppinakaayi" fetchpriority="high">
       </div>
 
       <p class="thaali-price"><strong>&#8377;210</strong> <span>per thaali &middot; 305g</span></p>
@@ -107,16 +107,16 @@
     </div>
   </section>
 
-  <!-- ============ HAVYAKA TASTES REFERRAL ============ -->
+  <!-- ============ PACKAGED FOODS REFERRAL ============ -->
   <section class="tastes-band" id="tastes">
     <div class="container">
       <div class="tastes-band__box reveal">
         <div>
           <span class="eyebrow eyebrow--light">Looking for something else?</span>
           <h2>Pickles, Mandan Gojju &amp; Puliyogare Gojju</h2>
-          <p>Our packed specials &mdash; Mandan Gojju, Mango GuLa, Uppinakaayi pickles and Signature Puliyogare Gojju &mdash; are now at <strong>havyakatastes.com</strong>.</p>
+          <p>Our packed specials &mdash; Mandan Gojju, Mango GuLa, Uppinakaayi pickles and Signature Puliyogare Gojju &mdash; are now at <strong>Havyaka Swaada Packaged Foods</strong>.</p>
         </div>
-        <a class="btn btn--gold btn--lg" href="https://havyakatastes.com" target="_blank" rel="noopener">Visit havyakatastes.com &rarr;</a>
+        <a class="btn btn--gold btn--lg" href="packaged-foods/">Visit Packaged Foods &rarr;</a>
       </div>
     </div>
   </section>
@@ -162,19 +162,19 @@
         <img src="images/logo-full.jpg" alt="Havyaka Swaada emblem" class="about-badge">
         <div class="about-stats">
           <div>
-            <div class="num">14</div>
+            <div class="num" data-count="14">14</div>
             <div class="label">Homemade Products</div>
           </div>
           <div>
-            <div class="num">2</div>
+            <div class="num" data-count="2">2</div>
             <div class="label">Product Categories</div>
           </div>
           <div>
-            <div class="num">100%</div>
+            <div class="num" data-count="100" data-suffix="%">100%</div>
             <div class="label">Homemade</div>
           </div>
           <div>
-            <div class="num">1</div>
+            <div class="num" data-count="1">1</div>
             <div class="label">Unique Havyaka Taste</div>
           </div>
         </div>
@@ -246,7 +246,7 @@
         </details>
         <details class="faq-item">
           <summary>Where can I buy pickles, Mandan Gojju and Puliyogare Gojju?</summary>
-          <p>Our packed specials &mdash; Mandan Gojju, Mango GuLa, Uppinakaayi pickles and Signature Puliyogare Gojju &mdash; are available at <a href="https://havyakatastes.com" target="_blank" rel="noopener">havyakatastes.com</a>. Havyaka Swaada is for freshly prepared meals and drinks on pre-order.</p>
+          <p>Our packed specials &mdash; Mandan Gojju, Mango GuLa, Uppinakaayi pickles and Signature Puliyogare Gojju &mdash; are available at <a href="packaged-foods/">Havyaka Swaada Packaged Foods</a>. Havyaka Swaada is for freshly prepared meals and drinks on pre-order.</p>
         </details>
         <details class="faq-item">
           <summary>Do you have combo packs?</summary>
@@ -366,7 +366,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#how-to-order">How to Order</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="https://havyakatastes.com" target="_blank" rel="noopener">Pickles &amp; Gojju &rarr; havyakatastes.com</a></li>
+          <li><a href="packaged-foods/">Packaged Foods (Pickles &amp; Gojju) &rarr;</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -397,17 +397,20 @@
 <div class="order-bar" id="orderBar">
   <div class="order-bar__panel" id="orderBarPanel" hidden>
     <div class="order-bar__head">
-      <h4>Your Order</h4>
+      <h4>Your Pre-Order</h4>
       <button type="button" class="order-bar__clear" id="orderBarClear">Clear all</button>
     </div>
     <div class="order-bar__items" id="orderBarItems"><!-- rendered by js/main.js --></div>
+    <div class="order-bar__options" id="orderBarOptions"><!-- rendered by js/main.js --></div>
+    <p class="order-bar__hint" id="orderBarHint" role="status" hidden></p>
     <a href="#" class="btn btn--primary btn--block" id="orderBarSend" target="_blank" rel="noopener">
       <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4.02 8.37 4.02 15c0 2.36.65 4.56 1.78 6.44L4 29l7.74-1.75A11.9 11.9 0 0 0 16.02 27C22.65 27 28 21.63 28 15S22.65 3 16.02 3Zm0 21.7c-2.02 0-3.9-.58-5.5-1.58l-.4-.24-4.6 1.04 1.05-4.48-.26-.42A9.6 9.6 0 0 1 6.34 15c0-5.34 4.35-9.68 9.68-9.68 5.34 0 9.68 4.34 9.68 9.68 0 5.34-4.34 9.7-9.68 9.7Zm5.32-7.24c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.5-.66-.51h-.56c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.44s1.05 2.83 1.19 3.03c.15.2 2.06 3.14 4.98 4.4.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.13-.26-.2-.55-.34Z"/></svg>
-      Send Order on WhatsApp
+      Send Pre-Order on WhatsApp
     </a>
   </div>
-  <button type="button" class="order-bar__bubble" id="orderBarBubble" aria-label="View your order">
+  <button type="button" class="order-bar__bubble" id="orderBarBubble" aria-label="View your pre-order">
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4.02 8.37 4.02 15c0 2.36.65 4.56 1.78 6.44L4 29l7.74-1.75A11.9 11.9 0 0 0 16.02 27C22.65 27 28 21.63 28 15S22.65 3 16.02 3Zm0 21.7c-2.02 0-3.9-.58-5.5-1.58l-.4-.24-4.6 1.04 1.05-4.48-.26-.42A9.6 9.6 0 0 1 6.34 15c0-5.34 4.35-9.68 9.68-9.68 5.34 0 9.68 4.34 9.68 9.68 0 5.34-4.34 9.7-9.68 9.7Zm5.32-7.24c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.5-.66-.51h-.56c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.44s1.05 2.83 1.19 3.03c.15.2 2.06 3.14 4.98 4.4.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.13-.26-.2-.55-.34Z"/></svg>
+    <span class="order-bar__label" id="orderBarLabel" hidden></span>
     <span class="order-bar__badge" id="orderBarBadge" hidden>0</span>
   </button>
 </div>

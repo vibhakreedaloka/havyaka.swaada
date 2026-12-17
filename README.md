@@ -65,3 +65,9 @@ All visuals are custom, lightweight SVG illustrations stored in `/images` (not e
   - **Minor (1.x.0)** — new sections, products, or pages
   - **Major (x.0.0)** — full redesign or restructuring
 - Add a new line to the changelog in `VERSION.txt` for every release.
+
+
+## Packaged Foods (v1.6.0)
+
+The `packaged-foods/` folder is a self-contained sub-site served at `https://havyakaswaada.com/packaged-foods/`.
+It has its own `index.html`, `css/`, `js/` (products in `js/products.js`) and `images/`. Privacy, Terms, Shipping and Refund pages are shared from the site root (`../privacy-policy.html` etc.).
